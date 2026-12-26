@@ -1,0 +1,928 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Скачать «Волну» — локальный музыкальный плеер для Windows и Android</title>
+    <meta
+      name="description"
+      content="Готовые установщики локального музыкального плеера «Волна» для Windows 10/11 и Android 13+. Только установщики, без исходников."
+    />
+    <meta name="theme-color" content="#08080b" />
+    <style>
+      :root {
+        --bg: #08080b;
+        --surface: #131318;
+        --surface-2: #191920;
+        --border: rgba(255, 255, 255, 0.09);
+        --border-strong: rgba(255, 255, 255, 0.16);
+        --text: #f4f4f6;
+        --text-2: #a7a7b4;
+        --text-3: #73737f;
+        --accent: #ffdb4d;
+        --accent-ink: #1a1608;
+        --accent-soft: rgba(255, 219, 77, 0.12);
+        --accent-line: rgba(255, 219, 77, 0.34);
+        --green: #62d394;
+        --violet: #8d7dff;
+        --radius: 22px;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        color: var(--text);
+        background:
+          radial-gradient(900px 430px at 92% -8%, rgba(141, 125, 255, 0.16), transparent 65%),
+          radial-gradient(700px 360px at 4% 0%, rgba(255, 219, 77, 0.09), transparent 62%),
+          var(--bg);
+        font-family: Inter, "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, "Helvetica Neue", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+        line-height: 1.5;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+      }
+
+      .wrap {
+        width: min(1120px, 100%);
+        margin: 0 auto;
+        padding: 0 22px;
+      }
+
+      /* Header */
+      .top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 22px 0;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 11px;
+        text-decoration: none;
+        font-size: 20px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+      }
+
+      .brand svg {
+        width: 38px;
+        height: 38px;
+        border-radius: 12px;
+        filter: drop-shadow(0 8px 18px rgba(255, 219, 77, 0.2));
+      }
+
+      .top-nav {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        flex-wrap: wrap;
+        justify-content: flex-end;
+      }
+
+      .top-nav a {
+        padding: 8px 12px;
+        border-radius: 99px;
+        color: var(--text-2);
+        font-size: 13.5px;
+        font-weight: 550;
+        text-decoration: none;
+        transition: color 0.15s, background 0.15s;
+      }
+
+      .top-nav a:hover {
+        color: var(--text);
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .top-nav a.accent {
+        color: var(--accent);
+        border: 1px solid var(--accent-line);
+        background: var(--accent-soft);
+      }
+
+      /* Hero */
+      .hero {
+        position: relative;
+        overflow: hidden;
+        margin-top: 8px;
+        padding: 46px 42px 40px;
+        border-radius: 28px;
+        border: 1px solid var(--border);
+        background:
+          radial-gradient(600px 290px at 88% 18%, rgba(255, 219, 77, 0.16), transparent 62%),
+          linear-gradient(140deg, rgba(255, 255, 255, 0.055), rgba(255, 255, 255, 0.015));
+      }
+
+      .hero::after {
+        content: "";
+        position: absolute;
+        right: -70px;
+        top: -60px;
+        width: 330px;
+        height: 330px;
+        border-radius: 50%;
+        border: 1px solid rgba(255, 219, 77, 0.16);
+        box-shadow: 0 0 0 44px rgba(255, 219, 77, 0.035), 0 0 0 92px rgba(255, 219, 77, 0.025);
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        color: var(--accent);
+        font-size: 11.5px;
+        font-weight: 700;
+        letter-spacing: 0.13em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow svg {
+        width: 17px;
+        height: 17px;
+      }
+
+      h1 {
+        position: relative;
+        z-index: 1;
+        margin: 13px 0 0;
+        max-width: 720px;
+        font-size: clamp(36px, 6vw, 64px);
+        font-weight: 850;
+        letter-spacing: -0.05em;
+        line-height: 1.03;
+      }
+
+      .lead {
+        position: relative;
+        z-index: 1;
+        margin: 16px 0 0;
+        max-width: 640px;
+        color: var(--text-2);
+        font-size: clamp(15px, 2vw, 17.5px);
+        line-height: 1.55;
+      }
+
+      .pills {
+        position: relative;
+        z-index: 1;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 22px;
+      }
+
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        padding: 7px 12px;
+        border-radius: 99px;
+        border: 1px solid var(--border);
+        background: rgba(8, 8, 11, 0.34);
+        color: var(--text-2);
+        font-size: 12.5px;
+        font-weight: 550;
+      }
+
+      .pill i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--accent);
+        box-shadow: 0 0 10px rgba(255, 219, 77, 0.75);
+      }
+
+      /* Cards */
+      .cards {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 18px;
+        margin-top: 20px;
+        scroll-margin-top: 20px;
+      }
+
+      .card {
+        display: flex;
+        flex-direction: column;
+        padding: 26px;
+        border-radius: var(--radius);
+        border: 1px solid var(--border);
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.04), transparent 38%), var(--surface);
+        box-shadow: 0 28px 60px -32px rgba(0, 0, 0, 0.8);
+        scroll-margin-top: 20px;
+      }
+
+      .card-head {
+        display: flex;
+        align-items: flex-start;
+        gap: 13px;
+      }
+
+      .platform-icon {
+        width: 46px;
+        height: 46px;
+        flex-shrink: 0;
+        display: grid;
+        place-items: center;
+        border-radius: 14px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.055);
+        color: var(--text);
+      }
+
+      .platform-icon.android {
+        color: var(--green);
+      }
+
+      .platform-icon svg {
+        width: 23px;
+        height: 23px;
+      }
+
+      .card-kicker {
+        color: var(--text-3);
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+      }
+
+      .card h2 {
+        margin: 3px 0 0;
+        font-size: 23px;
+        font-weight: 800;
+        letter-spacing: -0.035em;
+        line-height: 1.15;
+      }
+
+      .version {
+        margin-top: 4px;
+        color: var(--text-2);
+        font-size: 12.5px;
+      }
+
+      .badge {
+        margin-left: auto;
+        flex-shrink: 0;
+        padding: 5px 9px;
+        border-radius: 99px;
+        font-size: 11px;
+        font-weight: 650;
+        white-space: nowrap;
+      }
+
+      .badge.stable {
+        color: var(--accent);
+        background: var(--accent-soft);
+        border: 1px solid var(--accent-line);
+      }
+
+      .badge.proto {
+        color: var(--green);
+        background: rgba(98, 211, 148, 0.1);
+        border: 1px solid rgba(98, 211, 148, 0.28);
+      }
+
+      .desc {
+        margin: 17px 0 0;
+        color: var(--text-2);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+
+      .features {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 14px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .features li {
+        padding: 5px 9px;
+        border-radius: 8px;
+        background: rgba(255, 255, 255, 0.045);
+        color: var(--text-2);
+        font-size: 11.5px;
+        font-weight: 500;
+      }
+
+      .download-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+        width: 100%;
+        margin-top: 20px;
+        padding: 15px 18px;
+        border-radius: 14px;
+        background: var(--accent);
+        color: var(--accent-ink);
+        font-size: 15px;
+        font-weight: 760;
+        letter-spacing: -0.015em;
+        text-decoration: none;
+        box-shadow: 0 14px 34px -14px rgba(255, 219, 77, 0.65);
+        transition: transform 0.14s, filter 0.14s, box-shadow 0.14s;
+      }
+
+      .download-btn:hover {
+        filter: brightness(1.05);
+        transform: translateY(-1px);
+        box-shadow: 0 18px 38px -14px rgba(255, 219, 77, 0.75);
+      }
+
+      .download-btn:active {
+        transform: translateY(0) scale(0.99);
+      }
+
+      .download-btn svg {
+        width: 19px;
+        height: 19px;
+        flex-shrink: 0;
+      }
+
+      .download-btn .file-meta {
+        margin-left: 2px;
+        padding: 3px 7px;
+        border-radius: 7px;
+        background: rgba(26, 22, 8, 0.12);
+        font-size: 11.5px;
+        font-weight: 700;
+        white-space: nowrap;
+      }
+
+      .facts {
+        display: grid;
+        gap: 7px;
+        margin: 17px 0 0;
+      }
+
+      .facts div {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 12.5px;
+      }
+
+      .facts dt {
+        width: 86px;
+        flex-shrink: 0;
+        color: var(--text-3);
+      }
+
+      .facts dd {
+        margin: 0;
+        min-width: 0;
+        color: var(--text-2);
+        overflow-wrap: anywhere;
+      }
+
+      .facts code {
+        font-family: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+        font-size: 11.5px;
+        color: var(--text);
+      }
+
+      .hash {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 16px;
+        padding: 9px 10px 9px 12px;
+        border-radius: 12px;
+        border: 1px solid var(--border);
+        background: rgba(0, 0, 0, 0.24);
+      }
+
+      .hash-label {
+        flex-shrink: 0;
+        color: var(--text-3);
+        font-size: 10.5px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .hash code {
+        flex: 1;
+        min-width: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        color: var(--text-2);
+        font-family: "Cascadia Code", Consolas, "SF Mono", Menlo, monospace;
+        font-size: 11px;
+      }
+
+      .copy {
+        flex-shrink: 0;
+        padding: 6px 9px;
+        border-radius: 8px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.055);
+        color: var(--text);
+        font-size: 11px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: background 0.15s, border-color 0.15s, color 0.15s;
+      }
+
+      .copy:hover {
+        background: rgba(255, 255, 255, 0.1);
+        border-color: var(--border-strong);
+      }
+
+      .copy.copied {
+        color: var(--accent);
+        border-color: var(--accent-line);
+        background: var(--accent-soft);
+      }
+
+      details.install {
+        margin-top: 14px;
+        border-top: 1px solid var(--border);
+        padding-top: 12px;
+      }
+
+      details.install summary {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        color: var(--text-2);
+        font-size: 12.5px;
+        font-weight: 600;
+        cursor: pointer;
+        list-style: none;
+        user-select: none;
+      }
+
+      details.install summary::-webkit-details-marker {
+        display: none;
+      }
+
+      details.install summary::after {
+        content: "+";
+        color: var(--text-3);
+        font-size: 16px;
+        font-weight: 500;
+        line-height: 1;
+      }
+
+      details.install[open] summary::after {
+        content: "−";
+      }
+
+      details.install ol {
+        margin: 10px 0 0;
+        padding-left: 19px;
+        color: var(--text-2);
+        font-size: 12.5px;
+        line-height: 1.6;
+      }
+
+      details.install li + li {
+        margin-top: 5px;
+      }
+
+      details.install strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      /* Info grid */
+      .info {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 14px;
+        margin-top: 20px;
+      }
+
+      .info-card {
+        padding: 20px;
+        border-radius: 18px;
+        border: 1px solid var(--border);
+        background: rgba(255, 255, 255, 0.025);
+      }
+
+      .info-card .mini-icon {
+        width: 34px;
+        height: 34px;
+        display: grid;
+        place-items: center;
+        border-radius: 10px;
+        background: var(--accent-soft);
+        color: var(--accent);
+      }
+
+      .info-card .mini-icon svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      .info-card h3 {
+        margin: 12px 0 0;
+        font-size: 14.5px;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+      }
+
+      .info-card p {
+        margin: 6px 0 0;
+        color: var(--text-2);
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+
+      .info-card a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .info-card a:hover {
+        text-decoration: underline;
+      }
+
+      /* Footer */
+      footer {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        flex-wrap: wrap;
+        margin-top: 30px;
+        padding: 22px 0 34px;
+        border-top: 1px solid var(--border);
+        color: var(--text-3);
+        font-size: 12px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px;
+      }
+
+      .footer-links a {
+        color: var(--text-2);
+        text-decoration: none;
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      @media (max-width: 860px) {
+        .cards {
+          grid-template-columns: 1fr;
+        }
+
+        .info {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 640px) {
+        .wrap {
+          padding: 0 14px;
+        }
+
+        .top {
+          padding: 16px 0;
+        }
+
+        .top-nav a {
+          padding: 7px 9px;
+          font-size: 12.5px;
+        }
+
+        .top-nav a.hide-mobile {
+          display: none;
+        }
+
+        .hero {
+          padding: 30px 22px 26px;
+          border-radius: 22px;
+        }
+
+        .card {
+          padding: 20px;
+        }
+
+        .badge {
+          display: none;
+        }
+
+        .download-btn {
+          flex-wrap: wrap;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="top">
+        <a class="brand" href="./" aria-label="Волна — на главную">
+          <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <rect width="40" height="40" rx="12" fill="#FFDB4D" />
+            <path
+              d="M8.5 22.2c2.6-5.4 4.6-5.4 6.2 0s3.7 5.5 6.3 0 4.6-5.4 6.2 0 2.4 3.3 4.1 1.4"
+              stroke="#141416"
+              stroke-width="3.2"
+              stroke-linecap="round"
+            />
+            <circle cx="29.3" cy="12.2" r="2.7" fill="#141416" />
+          </svg>
+          <span>Волна</span>
+        </a>
+        <nav class="top-nav" aria-label="Навигация">
+          <a href="#windows">Windows</a>
+          <a href="#android">Android</a>
+          <a class="hide-mobile" href="#checksums">Проверка файлов</a>
+          <a class="accent" href="https://github.com/aurstovich/volna" target="_blank" rel="noopener">Исходники ↗</a>
+        </nav>
+      </header>
+
+      <main>
+        <section class="hero">
+          <div class="eyebrow">
+            <svg viewBox="0 0 40 40" fill="none" aria-hidden="true">
+              <path
+                d="M8.5 22.2c2.6-5.4 4.6-5.4 6.2 0s3.7 5.5 6.3 0 4.6-5.4 6.2 0 2.4 3.3 4.1 1.4"
+                stroke="currentColor"
+                stroke-width="3.6"
+                stroke-linecap="round"
+              />
+            </svg>
+            Локальный музыкальный плеер
+          </div>
+          <h1>Скачать «Волну»</h1>
+          <p class="lead">
+            Только готовые установщики — без исходников и лишних архивов. Выберите платформу и скачайте один файл: он
+            поставит плеер со всей музыкой, плейлистами и историей прямо на устройство.
+          </p>
+          <div class="pills">
+            <span class="pill"><i></i> Работает офлайн</span>
+            <span class="pill"><i></i> Без рекламы и аккаунтов</span>
+            <span class="pill"><i></i> Windows 10/11 x64</span>
+            <span class="pill"><i></i> Android 13+</span>
+          </div>
+        </section>
+
+        <section class="cards" aria-label="Установщики">
+          <article class="card" id="windows">
+            <div class="card-head">
+              <div class="platform-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M3 5.5 10.6 4.4v7.1H3V5.5Zm8.7-1.3L21 2.7v8.8h-9.3V4.2ZM3 12.6h7.6v7.1L3 18.6v-6Zm8.7 0H21v8.7l-9.3-1.3v-7.4Z" />
+                </svg>
+              </div>
+              <div>
+                <div class="card-kicker">Windows</div>
+                <h2>Волна для Windows</h2>
+                <div class="version">Версия 1.0.0 · Windows 10/11 x64</div>
+              </div>
+              <span class="badge stable">Стабильная</span>
+            </div>
+            <p class="desc">
+              Полноценный десктопный плеер в тёмной эстетике: библиотека из нескольких папок, обложки, плейлисты,
+              «Недавно слушали», поиск и горячие клавиши.
+            </p>
+            <ul class="features">
+              <li>Библиотека из папок</li>
+              <li>Плейлисты и любимые</li>
+              <li>Обложки и теги</li>
+              <li>Медиа-клавиши</li>
+            </ul>
+            <a
+              class="download-btn"
+              href="https://github.com/aurstovich/volna-releases/releases/latest/download/Volna-Setup-1.0.0.exe"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+              </svg>
+              Скачать установщик
+              <span class="file-meta">EXE · 116,8 МБ</span>
+            </a>
+            <dl class="facts">
+              <div>
+                <dt>Файл</dt>
+                <dd><code>Volna-Setup-1.0.0.exe</code></dd>
+              </div>
+              <div>
+                <dt>Установка</dt>
+                <dd>для текущего пользователя, без прав администратора</dd>
+              </div>
+            </dl>
+            <div class="hash">
+              <span class="hash-label">SHA-256</span>
+              <code>71de5f0f2470bd22696a94f1796a3134068ae9feaca7f7209d1bf209b138e8ec</code>
+              <button
+                type="button"
+                class="copy"
+                data-copy="71de5f0f2470bd22696a94f1796a3134068ae9feaca7f7209d1bf209b138e8ec"
+              >
+                Копировать
+              </button>
+            </div>
+            <details class="install">
+              <summary>Как установить и что делать с предупреждением SmartScreen</summary>
+              <ol>
+                <li>Запустите скачанный <strong>Volna-Setup-1.0.0.exe</strong>.</li>
+                <li>
+                  Установщик не подписан сертификатом, поэтому SmartScreen может сказать «Неизвестный издатель» — нажмите
+                  <strong>«Подробнее» → «Всё равно запустить»</strong>.
+                </li>
+                <li>
+                  При первом запуске плеер найдёт папку <strong>Music</strong> рядом с приложением или системную папку
+                  «Музыка». Другие папки добавляются в <strong>Настройки → Музыкальные папки</strong>.
+                </li>
+              </ol>
+            </details>
+          </article>
+
+          <article class="card" id="android">
+            <div class="card-head">
+              <div class="platform-icon android" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="6" y="2.5" width="12" height="19" rx="2.6" />
+                  <path d="M10 5h4M11 18.6h2" />
+                </svg>
+              </div>
+              <div>
+                <div class="card-kicker">Android</div>
+                <h2>Волна для Android</h2>
+                <div class="version">Версия 1.2.0 · Android 13+</div>
+              </div>
+              <span class="badge proto">Прототип</span>
+            </div>
+            <p class="desc">
+              Мобильный плеер с фоновым воспроизведением, медиа-карточкой в шторке, плейлистами с перетаскиванием и
+              выбором папок через SAF — можно читать только нужные папки.
+            </p>
+            <ul class="features">
+              <li>Фоновое воспроизведение</li>
+              <li>Плейлисты и перетаскивание</li>
+              <li>Папки через SAF</li>
+              <li>История «Недавно слушали»</li>
+            </ul>
+            <a
+              class="download-btn"
+              href="https://github.com/aurstovich/volna-releases/releases/latest/download/Volna-Android-1.2.0.apk"
+            >
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12m0 0 4.5-4.5M12 15l-4.5-4.5M4 20h16" />
+              </svg>
+              Скачать APK
+              <span class="file-meta">APK · 15,1 МБ</span>
+            </a>
+            <dl class="facts">
+              <div>
+                <dt>Файл</dt>
+                <dd><code>Volna-Android-1.2.0.apk</code></dd>
+              </div>
+              <div>
+                <dt>Подпись</dt>
+                <dd>самодельный постоянный ключ — обновления ставятся поверх</dd>
+              </div>
+            </dl>
+            <div class="hash">
+              <span class="hash-label">SHA-256</span>
+              <code>b5fad6f3bf36122689cecf808eb0e45a37b7d5b25f4a53c70e02134c077b1895</code>
+              <button
+                type="button"
+                class="copy"
+                data-copy="b5fad6f3bf36122689cecf808eb0e45a37b7d5b25f4a53c70e02134c077b1895"
+              >
+                Копировать
+              </button>
+            </div>
+            <details class="install">
+              <summary>Как установить APK и включить доступ к папкам</summary>
+              <ol>
+                <li>Откройте скачанный <strong>Volna-Android-1.2.0.apk</strong> и разрешите установку из неизвестного источника.</li>
+                <li>
+                  При первом запуске нажмите <strong>«Разрешить доступ»</strong>, чтобы плеер нашёл всю музыку в памяти
+                  телефона, <strong>или «Выбрать папки вручную»</strong> — тогда доступ ко всей памяти не нужен.
+                </li>
+                <li>
+                  В самом приложении папки и источник можно сменить в любой момент: иконка папки в правом верхнем углу.
+                  Подробности и ограничения — в
+                  <a href="https://github.com/aurstovich/volna/blob/android/docs/ANDROID.md" target="_blank" rel="noopener">документации Android</a>.
+                </li>
+              </ol>
+            </details>
+          </article>
+        </section>
+
+        <section class="info" id="checksums" aria-label="Проверка файлов">
+          <div class="info-card">
+            <div class="mini-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 5 6v6c0 4.4 2.9 7.6 7 9 4.1-1.4 7-4.6 7-9V6l-7-3Z" />
+                <path d="m9 12 2 2 4-4" />
+              </svg>
+            </div>
+            <h3>Проверка SHA-256</h3>
+            <p>
+              Сверьте контрольную сумму после скачивания. В PowerShell:
+              <code>Get-FileHash .\Volna-Setup-1.0.0.exe -Algorithm SHA256</code> или для APK — с именем
+              <code>Volna-Android-1.2.0.apk</code>.
+            </p>
+          </div>
+          <div class="info-card">
+            <div class="mini-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 7h16M4 12h16M4 17h10" />
+              </svg>
+            </div>
+            <h3>Только установщики</h3>
+            <p>
+              В этом репозитории нет исходного кода приложения — только эта страница, README и файлы в
+              <a href="https://github.com/aurstovich/volna-releases/releases" target="_blank" rel="noopener">Releases</a>.
+              Прошлые версии остаются в истории релизов.
+            </p>
+          </div>
+          <div class="info-card">
+            <div class="mini-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="m8 7-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16" />
+              </svg>
+            </div>
+            <h3>Исходный код</h3>
+            <p>
+              Код, руководства и старые релизы — в основном репозитории
+              <a href="https://github.com/aurstovich/volna" target="_blank" rel="noopener">aurstovich/volna</a>. Там же
+              лежат
+              <a href="https://github.com/aurstovich/volna/blob/android/docs/ANDROID.md" target="_blank" rel="noopener">документация Android</a>
+              и скриншоты.
+            </p>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <span>© 2026 Волна · Локальный музыкальный плеер · MIT</span>
+        <div class="footer-links">
+          <a href="https://github.com/aurstovich/volna-releases/releases" target="_blank" rel="noopener">Все релизы</a>
+          <a href="https://github.com/aurstovich/volna" target="_blank" rel="noopener">Исходный код</a>
+          <a href="https://github.com/aurstovich/volna/blob/main/LICENSE" target="_blank" rel="noopener">Лицензия</a>
+        </div>
+      </footer>
+    </div>
+
+    <script>
+      document.querySelectorAll(".copy").forEach((button) => {
+        button.addEventListener("click", async () => {
+          const text = button.getAttribute("data-copy") || "";
+          let ok = false;
+          try {
+            await navigator.clipboard.writeText(text);
+            ok = true;
+          } catch {
+            const area = document.createElement("textarea");
+            area.value = text;
+            area.setAttribute("readonly", "");
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            document.body.appendChild(area);
+            area.select();
+            try {
+              ok = document.execCommand("copy");
+            } catch {
+              ok = false;
+            }
+            area.remove();
+          }
+          const original = button.textContent;
+          button.textContent = ok ? "Скопировано" : "Выделите вручную";
+          button.classList.toggle("copied", ok);
+          window.setTimeout(() => {
+            button.textContent = original;
+            button.classList.remove("copied");
+          }, 1600);
+        });
+      });
+    </script>
+  </body>
+</html>
