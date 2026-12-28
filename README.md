@@ -10,14 +10,14 @@
 
 | Платформа | Файл | Размер | Ссылка |
 | --- | --- | --- | --- |
-| **Windows 10/11 x64** | `Volna-Setup-1.1.0.exe` | 116,8 МБ | **[⬇ Скачать установщик](https://github.com/aurstovich/volna-releases/releases/latest/download/Volna-Setup-1.1.0.exe)** |
+| **Windows 10/11 x64** | `Volna-Setup-1.1.1.exe` | 116,8 МБ | **[⬇ Скачать установщик](https://github.com/aurstovich/volna-releases/releases/latest/download/Volna-Setup-1.1.1.exe)** |
 | **Android 13+** (прототип) | `Volna-Android-1.3.0.apk` | 15,1 МБ | **[⬇ Скачать APK](https://github.com/aurstovich/volna-releases/releases/latest/download/Volna-Android-1.3.0.apk)** |
 
 Ссылки `latest/download` всегда ведут на актуальные файлы из последнего релиза. Архив прошлых версий — в разделе [Releases](../../releases).
 
 ## Windows
 
-1. Скачайте `Volna-Setup-1.1.0.exe`.
+1. Скачайте `Volna-Setup-1.1.1.exe`.
 2. Запустите установщик — он ставится для текущего пользователя, права администратора не нужны.
 3. Установщик не подписан сертификатом, поэтому SmartScreen при первом запуске может показать «Неизвестный издатель»: нажмите **«Подробнее» → «Всё равно запустить»**.
 
@@ -35,13 +35,13 @@
 
 | Файл | SHA-256 |
 | --- | --- |
-| `Volna-Setup-1.1.0.exe` | `a89dd1334ce97906f286d80babeb7ad45e93638a4c7cfb4b8834c4f8f912894e` |
+| `Volna-Setup-1.1.1.exe` | `2a57e1a209e601bfc1a003c834047c09af83c95f52d4f8531e0def9837a119ec` |
 | `Volna-Android-1.3.0.apk` | `9219ce33d6315d912f0934e4baaf9eabcf3137695d64bc23d7e6def4015f94b1` |
 
 Проверить файл в PowerShell:
 
 ```powershell
-Get-FileHash .\Volna-Setup-1.1.0.exe -Algorithm SHA256
+Get-FileHash .\Volna-Setup-1.1.1.exe -Algorithm SHA256
 Get-FileHash .\Volna-Android-1.3.0.apk -Algorithm SHA256
 ```
 
